@@ -1,0 +1,62 @@
+{
+  "name": "shamsi-calendar-desktop",
+  "version": "1.1.0",
+  "description": "تقویم لیپرژ - نسخه دسکتاپ",
+  "main": "main.js",
+  "author": "Liproj",
+  "license": "MIT",
+  "scripts": {
+    "build": "esbuild index.tsx --bundle --outfile=build_assets/bundle.js --format=esm --jsx=automatic",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder"
+  },
+  "keywords": [
+    "calendar",
+    "shamsi",
+    "jalali",
+    "electron"
+  ],
+  "dependencies": {
+    "@google/genai": "^1.14.0",
+    "electron-log": "^5.1.5",
+    "electron-updater": "^6.2.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "electron": "^31.2.1",
+    "electron-builder": "^24.13.3",
+    "esbuild": "^0.23.0"
+  },
+  "build": {
+    "appId": "com.liproj.shamsi-calendar",
+    "productName": "Liproj Calendar",
+    "publish": {
+      "provider": "github",
+      "owner": "DreamCk77",
+      "repo": "liproj-calender"
+    },
+    "files": [
+      "build_assets/",
+      "main.js",
+      "preload.js",
+      "index.html",
+      "icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
